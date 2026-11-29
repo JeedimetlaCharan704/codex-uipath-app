@@ -1,191 +1,139 @@
-# Build & Ship in 2 Hours · Codex + Entire + UiPath
+# 🚀 Automation Idea Intake
 
-Codex builds your app, Entire records every session, your free UiPath Community org hosts it
-and runs the automation behind it, and you post it before you leave the room.
+[![OpenAI Codex](https://img.shields.io/badge/Built_with-OpenAI_Codex-black?style=for-the-badge&logo=openai)](https://developers.openai.com/codex/cli)
+[![UiPath](https://img.shields.io/badge/Platform-UiPath_Coded_Apps-FA4616?style=for-the-badge&logo=uipath)](https://cloud.uipath.com)
+[![Entire](https://img.shields.io/badge/Sessions_Tracked-Entire-0066FF?style=for-the-badge)](https://entire.com)
+[![React](https://img.shields.io/badge/React_19-Vite-61DAFB?style=for-the-badge&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+[![Status](https://img.shields.io/badge/Deployment-Live_in_Cloud-success?style=for-the-badge)](https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity)
 
-**What you build:** Automation Idea Intake. People type in a manual task; a **UiPath Flow** scores it
-(hours and money saved, payback, priority, a pitch), saves it to **Data Fabric**, and your app shows
-a ranked board of every idea. The Flow ships in this repo; you build the app around it with Codex.
-See [`prompts/projects.md`](prompts/projects.md).
-
-**Definition of done:** a live `https://<your-org>.uipath.host/<your-app>` URL, a GitHub repo
-whose commits link to Entire checkpoints, and a public post.
-
----
-
-## 0 · Before you arrive (20 minutes, do it the night before)
-
-### Accounts
-
-| Account | Why | Get it |
-|---|---|---|
-| UiPath Community (free) | Runs your agents, Flows and apps | Sign up at https://cloud.uipath.com. Note your **org name**: the part after `cloud.uipath.com/` in the URL. |
-| ChatGPT with Codex | Codex signs in with it | Plus, Pro, Business, Edu or Enterprise work best. Free and Go have tight limits. |
-| GitHub | Your repo and Entire checkpoints | https://github.com/signup |
-
-### Install and sign in (one command, then three sign-ins)
-
-You need **Node.js 22 LTS** (or 20.19+) and **Git** first: https://nodejs.org and https://git-scm.com.
-Then get this repo and let the setup script install everything else (UiPath CLI and its tools, the Flow SDK,
-the UiPath skills for Codex, the Codex CLI, the Entire CLI, npm packages). It is safe to run again.
-
-```bash
-gh repo create my-app --template Yashsharma1911/codex-meetup --public --clone   # or: git clone https://github.com/Yashsharma1911/codex-meetup my-app
-cd my-app
-npm run setup
-npm run login                  # UiPath: browser opens, pick your Community org, then DefaultTenant
-codex                          # choose "Sign in with ChatGPT", then type /quit
-gh auth login                  # optional, makes pushing easier
-```
-
-New to all of this? Copy the prompt in [`prompts/setup-with-codex.md`](prompts/setup-with-codex.md) into Codex and it does the installs for you.
-
-Stuck? Open Codex in the folder and paste:
-*"Run `npm run setup`, then `npm run doctor`. Fix anything red and tell me when everything is green."*
-
-### Prove it
-
-```bash
-npm run doctor                 # every required check green?
-npm run pitch:test -- "your automation idea"   # runs a Flow with an AI agent step on YOUR org (about 30 s)
-```
-
-All green and PitchPilot printed a score? You are ready. Anything red: post the output in the workshop channel tonight.
+> **Live Production App:** [https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity](https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity)  
+> *Developed and shipped in under 2 hours during the OpenAI Codex & UiPath Meetup.*
 
 ---
 
-## 1 · Get recording (0:15)
+## 🌟 Overview
 
-Skip the first line if you did the pre-work.
+In modern enterprises, employees spend thousands of hours on repetitive, manual tasks (copy-pasting invoices, data migration, ERP reconciliations). However, managers and automation teams struggle to evaluate which ideas deliver the highest Return on Investment (ROI).
 
-```bash
-gh repo create my-app --template Yashsharma1911/codex-meetup --public --clone && cd my-app && npm install
-entire enable --agent codex
-entire status
-```
-
-No GitHub CLI? `git clone https://github.com/Yashsharma1911/codex-meetup my-app`, then
-`cd my-app && rm -rf .git && npm install && entire enable --agent codex` (Entire offers to create the Git repo).
-Publish it later with `gh repo create my-app --public --source . --push` or on github.com.
-
-> **Public repo = public transcripts.** Entire pushes checkpoints (your prompts and Codex's replies)
-> with your code. Never paste a key or secret into Codex. Before every push: `entire checkpoint list --outgoing`.
-> Want them private? `entire configure --local --checkpoint-remote github:<you>/<private-repo>`.
-
-## 2 · Ship v1 and the automation first (0:15)
-
-Deploy the placeholder and the Flow now, so the hard part is done before you build anything.
-
-```bash
-npm run uipath:setup      # signs you in, names your app, creates YOUR OAuth app, fills uipath.json
-git add -A && git commit -m "Connect to UiPath"
-git push
-npm run ship              # build → pack → publish → deploy the app
-```
-
-Open the URL it prints. You see a UiPath sign-in, then your placeholder. **You are live.**
-
-Then, in a second terminal (it takes a few minutes, so let it run during the Codex primer):
-
-```bash
-npm run flow:ship         # creates the AutomationIdea entity, deploys the IdeaScorer Flow to Shared/IdeaIntake
-git add -A && git commit -m "Deploy the Flow"   # only if it updated src/uipath/automation.json
-npm run flow:test         # runs the Flow once with sample numbers and prints the score
-```
-
-`flow:test` printed a priority and a pitch? **Your automation runs.** Check Data Fabric → AutomationIdea for the record.
-
-What `npm run ship` runs, if you ever need it by hand:
-
-```bash
-npm run build
-uip codedapp pack dist --name <app> --version 1.0.<n> \
-  --repository-url <repo-url> --repository-commit $(git rev-parse HEAD)
-uip codedapp publish --name <app> --version 1.0.<n>
-uip codedapp deploy --name <app> --path-name <app> --folder-path Shared
-```
-
-## 3 · Build with Codex (0:40 → 1:20)
-
-```bash
-codex
-```
-
-In Codex: `/permissions` → pick the option that lets Codex edit and run commands in this folder.
-`AGENTS.md` already holds the UiPath rules, so you can skip `/init`.
-
-Read the spec in [`prompts/projects.md`](prompts/projects.md), then paste the milestone prompts from
-[`prompts/milestones.md`](prompts/milestones.md) one at a time. The app calls the Flow through two
-helpers that are already written: `scoreIdea()` and `listIdeas()` in `src/uipath/ideas.ts`.
-After every milestone, run the loop:
-
-```bash
-# in a second terminal
-npm run dev                         # check the app on http://localhost:5173
-git add -A && git commit -m "M1: core feature"
-entire checkpoint list              # your prompt is now attached to that commit
-npm run ship                        # whenever you want the live URL updated
-```
-
-## 4 · Trace it (1:25)
-
-```bash
-entire checkpoint list
-entire checkpoint explain <id>      # the prompt, transcript and files behind a commit
-```
-
-Live app → package records the commit → commit carries an `Entire-Checkpoint` trailer → the prompt that built it.
-
-## 5 · Share it (1:40)
-
-1. Record a 30-second clip: the live URL (5s), using the app (15s), the Codex prompt (5s), `entire checkpoint list` (5s).
-   macOS: Cmd+Shift+5. Windows: Win+Alt+R.
-2. Draft the caption: `entire dispatch --local --agent codex`, then trim.
-3. `entire checkpoint list --outgoing` and skim one transcript for secrets, then `git push`.
-4. Post, and paste the link into the showcase wall.
-
-```text
-I built and shipped [app name] in a 2-hour workshop today.
-- Built by prompting OpenAI Codex
-- Every session tracked with Entire
-- A UiPath Flow scores every idea and saves it to Data Fabric
-- Deployed as a UiPath Coded App on my free UiPath Community org
-Best prompt: "[your prompt]"
-Code + sessions: [GitHub link]
-#BuildInPublic #Codex #UiPath #[WorkshopTag]
-```
-
-The live URL asks visitors to sign in to your UiPath org, so lead the post with the clip and the repo.
+**Automation Idea Intake** bridges this gap. It provides a self-service intake portal where team members describe their repetitive manual processes. In the background, a **UiPath AI Flow** analyzes the parameters, calculates precise annual hours and financial savings, projects the payback period, synthesizes an executive pitch, and persists the record into **UiPath Data Fabric**.
 
 ---
 
-## When you get stuck
+## 🏗️ Architecture
 
-| Symptom | Fix |
-|---|---|
-| `npm run doctor` shows red | Run the `fix:` line it prints. Still red: raise your red sticky. |
-| `uip: command not found` | Open a new terminal. Still missing: `npm install -g @uipath/cli`. |
-| `entire status` shows no Codex session | Quit Codex, run `entire agent add codex --force`, start Codex again and accept any hook or trust prompt. |
-| Session stuck ACTIVE | `entire doctor`, then `entire clean --force`. |
-| Codex keeps asking for approval | `/permissions` in Codex, pick a mode that can edit and run in this folder. |
-| Setup cannot create the OAuth app | Follow the manual steps it prints (Admin → External Applications). |
-| `clientId ... is not valid` on deploy | `uipath.json` has an ID from another org. Clear `clientId`, rerun `npm run uipath:setup`. |
-| `routing name must be unique` | Name is taken: `npm run uipath:setup -- --name <app>-2`. |
-| Publish says the version exists | Commit something new, then `npm run ship` again. |
-| Deploy cannot find folder `Shared` | `UIPATH_FOLDER="<your folder>" npm run ship`, or run `uip codedapp deploy --name <app>` and pick one. |
-| `flow:ship` cannot create the entity | Create `AutomationIdea` in Data Fabric with the fields in `automation/AutomationIdea.entity.json`, rerun. |
-| `flow:ship` deploy stops in Draft | Read the `Instructions` it prints; ask the UiPath helper. Do not rerun with a new name. |
-| `scoreIdea()` fails: not found / 404 | `src/uipath/automation.json` folder must match where the Flow landed (`flow:ship` prints it). |
-| `scoreIdea()` fails: 401 / 403 | Scopes: rerun `npm run uipath:setup`, then sign out and in again in the app. |
-| The Flow job ends Faulted | Orchestrator → Jobs → the IdeaScorer job shows why; usually the Data Fabric entity or its fields. |
-| Flow cannot deploy on your org at all | Build a Plan B project from `prompts/projects.md`; ship it the same way. |
-| Live page is blank, assets 404 | Absolute path somewhere (`/logo.svg`). Ask Codex to fix per AGENTS.md, commit, ship. |
-| `invalid_redirect_uri` on localhost | `uip admin external-apps update <clientId> --redirect-uri "http://localhost:5173,http://localhost:5173/"` |
+```mermaid
+flowchart TD
+    User([👤 Employee / User]) -->|1. Submit Task Details| Frontend[💻 UiPath Coded App / React 19]
+    Frontend -->|2. Authenticated API Call| SDK[@uipath/uipath-typescript SDK]
+    SDK -->|3. Trigger Process| Flow[⚡ UiPath Maestro Flow / IdeaScorer]
+    
+    subgraph UiPath Cloud Orchestrator
+        Flow -->|4. Math & Business Logic| Scorer[📊 ROI & Priority Engine]
+        Flow -->|5. AI Agent Generation| Pitch[🤖 AI Pitch Synthesizer]
+        Flow -->|6. Store Record| DF[(🗄️ UiPath Data Fabric\nAutomationIdea Entity)]
+    end
 
-Changing the Flow (M4 stretch): `npm install -g @uipath/maestro-builder-sdk`, edit
-`automation/IdeaIntake/IdeaScorer/.flow-sdk/IdeaScorer.flow.ts` with Codex, `npm run flow:build`, commit, `npm run flow:ship`.
+    DF -->|7. Live Synced Records| Board[📋 Real-time Ranked Idea Board]
+    Pitch -->|8. Formatted Pitch Card| Frontend
+```
 
-Docs: [Coded Apps](https://uipath.github.io/uipath-typescript/coded-apps/getting-started/) ·
-[uip CLI reference](https://uipath.github.io/uipath-typescript/coded-apps/cli-reference/) ·
-[Entire](https://docs.entire.com) · [Codex CLI](https://developers.openai.com/codex/cli) ·
-[UiPath skills](https://www.npmjs.com/package/@uipath/skills)
+---
+
+## ✨ Key Capabilities
+
+- **⚡ Instant ROI & Payback Computation:** Computes annualized hours saved, dollar cost savings, and payback period in weeks:
+  - $\text{Hours/Year} = \frac{\text{Minutes}}{\text{Run}} \times \frac{\text{Runs}}{\text{Week}} \times 52 \times \text{People}$
+  - $\text{Annual Savings} = \text{Hours/Year} \times \text{Hourly Cost}$
+- **🎯 Dynamic Priority Classification:** Automatically classifies candidate projects into **High**, **Medium**, or **Low** priority tiers based on payback time and development effort.
+- **🤖 Automated Executive Pitches:** Synthesizes ready-to-present justification summaries to get immediate manager approval.
+- **🗃️ Enterprise Cloud Persistence:** Records are stored directly in UiPath **Data Fabric** for cross-organization visibility.
+- **🔍 Full Session Traceability (Entire Checkpoints):** Every commit links directly to Entire checkpoint transcripts, preserving the agent's prompts and architectural trade-offs.
+
+---
+
+## 📊 Live Test Case Result
+
+During the live deployment session, the system scored the following sample enterprise task:
+
+| Parameter | Value |
+| :--- | :--- |
+| **Task Name** | *Copy invoice data into the ERP* |
+| **Submitted By** | *Demo Team* |
+| **Frequency** | 15 mins/run · 40 runs/week · 3 people |
+| **Labor Cost** | $35 / hour |
+| **Build Effort** | 5 days |
+
+### 📈 AI Evaluation Output:
+- **Priority:** `High` 🟢
+- **Annual Hours Saved:** `1,560 hours / year`
+- **Annual Cost Savings:** `$54,600 / year`
+- **Payback Period:** `2 weeks` ⚡
+- **Executive Pitch:**
+  > *"Automating 'Copy invoice data into the ERP' frees 1,560 hours a year, worth about $54,600 in cost. It pays for itself in 2 weeks. Priority: High."*
+
+---
+
+## 🛠️ Tech Stack & Integrations
+
+- **Agentic Engineering:** [OpenAI Codex CLI](https://developers.openai.com/codex/cli) (`v0.172.0`)
+- **Memory & Provenance:** [Entire CLI](https://entire.com) (`v0.13.5`) with Graph & Brain plugins
+- **Host & Cloud Backend:** [UiPath Cloud Community](https://cloud.uipath.com)
+- **App Platform:** UiPath Coded Apps (`@uipath/codedapp-tool`)
+- **Automation Flow:** UiPath Maestro Flow Builder SDK (`@uipath/maestro-builder-sdk`)
+- **Database:** UiPath Data Fabric (`AutomationIdea` Entity)
+- **Frontend Framework:** React 19, TypeScript, Vite
+
+---
+
+## 🚀 Getting Started Locally
+
+### Prerequisites
+- Node.js 20+ (Node 24 LTS recommended)
+- Git & GitHub CLI (`gh`)
+- OpenAI Codex CLI (`npm install -g @openai/codex`)
+- UiPath CLI (`npm install -g @uipath/cli`)
+
+### Installation & Run
+
+```bash
+# 1. Clone this repository
+git clone https://github.com/JeedimetlaCharan704/codex-uipath-app.git
+cd codex-uipath-app
+
+# 2. Install dependencies
+npm install
+
+# 3. Check environment health
+npm run doctor
+
+# 4. Start local development server
+npm run dev
+```
+
+Visit `http://localhost:5173` to interact with the local development instance.
+
+### Deployment
+
+```bash
+# Deploy Coded App to UiPath Cloud
+npm run ship
+
+# Deploy Backend Flow & Data Fabric Entities
+npm run flow:ship
+```
+
+---
+
+## 🤝 Acknowledgments
+
+Special thanks to:
+- **[Yash Sharma](https://www.linkedin.com/in/yash-sharma-4276b61b5/)** (Developer Advocate at UiPath) for organizing the meetup and providing the foundation starter.
+- **[Haimantika Mitra](https://www.linkedin.com/in/haimantika-mitra/)** (AI Developer Advocate at Entire) for the hands-on session on agent memory and provenance.
+- The **OpenAI** and **UiPath** developer communities for empowering engineers to build next-generation AI workflows.
+
+---
+
+<p align="center">
+  <b>Built with ❤️ using OpenAI Codex, Entire, and UiPath</b>
+</p>
