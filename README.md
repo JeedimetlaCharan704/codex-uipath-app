@@ -6,8 +6,10 @@
 [![React](https://img.shields.io/badge/React_19-Vite-61DAFB?style=for-the-badge&logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Status](https://img.shields.io/badge/Deployment-Live_in_Cloud-success?style=for-the-badge)](https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity)
+[![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-black?style=for-the-badge&logo=vercel)](https://codex-meetup.vercel.app)
 
-> **Live Production App:** [https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity](https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity)  
+> **Live Production App (UiPath Cloud):** [https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity](https://auroradeemedtobeuniversity.uipath.host/auroradeemedtobeuniversity)  
+> **Live Web App (Vercel):** [https://codex-meetup.vercel.app](https://codex-meetup.vercel.app)  
 > *Developed and shipped in under 2 hours during the OpenAI Codex & UiPath Meetup.*
 
 ---
