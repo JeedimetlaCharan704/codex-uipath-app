@@ -1,8 +1,8 @@
 {
-  "clientId": "",
-  "scope": "",
-  "orgName": "",
-  "tenantName": "",
+  "clientId": "ee782b9c-00f6-4219-ae28-95eea52f1f12",
+  "scope": "OR.Execution OR.Jobs OR.Folders.Read DataFabric.Schema.Read DataFabric.Data.Read",
+  "orgName": "auroradeemedtobeuniversity",
+  "tenantName": "DefaultTenant",
   "baseUrl": "https://api.uipath.com",
   "redirectUri": "http://localhost:5173"
 }
